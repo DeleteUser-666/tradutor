@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tradutor de Emojis</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; background-color: #1a1a1a; color: #eee; }
+        h2 { color: #ffcc00; text-transform: uppercase; letter-spacing: 2px; }
+        textarea { width: 100%; max-width: 600px; height: 120px; margin-bottom: 20px; padding: 12px; border-radius: 8px; border: 2px solid #444; background: #252525; color: #fff; font-size: 16px; outline: none; }
+        textarea:focus { border-color: #ffcc00; }
+        .resultado-container { width: 100%; max-width: 600px; background: #252525; padding: 20px; border-radius: 8px; border: 2px solid #ffcc00; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        #resultado { min-height: 60px; word-break: break-all; margin-bottom: 15px; font-family: 'Courier New', Courier, monospace; color: #00ff41; background: #0d0d0d; padding: 15px; border-radius: 5px; border: 1px solid #333; }
+        button { cursor: pointer; background: #ffcc00; color: #000; border: none; padding: 12px; border-radius: 5px; font-weight: bold; width: 100%; font-size: 14px; transition: 0.2s; }
+        button:hover { background: #ffd633; transform: translateY(-2px); }
+        button:active { transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <h2>Central de Comando:3</h2>
+
+    <textarea id="entrada" placeholder="botale tu msm..." oninput="traduzir()"></textarea>
+
+    <div class="resultado-container">
+        <div id="resultado">Aguardando os coiso coisado...</div>
+        <button onclick="copiarTexto()">COPIAR TRADUÇÃO</button>
+    </div>
+
+    <script>
+        function traduzir() {
+            const entrada = document.getElementById('entrada').value.toLowerCase();
+            
+            // Mapeamento atualizado conforme as imagens e o novo comando do espaço
+            const mapa = {
+                'a': ':a_:', 'b': ':b_:', 'c': ':c_:', 'd': ':d_:', 'e': ':e_:',
+                'f': ':f_:', 'g': ':g_:', 'h': ':h_:', 'i': ':i_:', 'j': ':j_:',
+                'k': ':k_:', 'l': ':l_:', 'm': ':m_:', 'n': ':n_:', 'o': ':o_:',
+                'p': ':p_:', 'q': ':q_:', 'r': ':r_:', 's': ':5_:', 't': ':t_:',
+                'u': ':u_:', 'v': ':v_:', 'w': ':w_:', 'x': ':x_:', 'y': ':y_:',
+                'z': ':z_:',
+                '1': ':1_:', '2': ':2_:', '3': ':3_:', '4': ':4_:', '5': ':5_:',
+                '6': ':6_:', '7': ':7_:', '8': ':8_:', '9': ':9_:', '0': ':0_:',
+                '#': ':3_:', '<': ':2_:', '>': ':1_:', '@': ':_:', 
+                ' ': ':space:' // Comando do espaço adicionado aqui
+            };
+
+            let textoTraduzido = "";
+            for (let char of entrada) {
+                // Se o caractere for um "pulo de linha", mantemos ele para organização
+                if (char === '\n') {
+                    textoTraduzido += '\n';
+                    continue;
+                }
+                textoTraduzido += mapa[char] || char;
+            }
+
+            document.getElementById('resultado').innerText = textoTraduzido || "Aguardando coordenadas...";
+        }
+
+        function copiarTexto() {
+            const texto = document.getElementById('resultado').innerText;
+            if (texto === "Aguardando coordenadas...") return;
+            
+            navigator.clipboard.writeText(texto).then(() => {
+                const btn = document.querySelector('button');
+                const originalText = btn.innerText;
+                btn.innerText = "COPIADO COM SUCESSO!";
+                btn.style.background = "#00ff41";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "#ffcc00";
+                }, 1500);
+            });
+        }
+    </script>
+
+</body>
+</html>
